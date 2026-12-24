@@ -1,0 +1,20 @@
+import { chromium } from 'playwright'
+const base = 'https://img-2xf.pages.dev/'
+const b = await chromium.launch()
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true })
+const p = await ctx.newPage()
+const errors = []
+p.on('pageerror', (e) => errors.push(String(e)))
+await p.goto(base, { waitUntil: 'networkidle' })
+await p.setInputFiles('input[type=file]', ['/tmp/photo-1.jpg', '/tmp/photo-2.jpg', '/tmp/photo-3.jpg'])
+await p.waitForSelector('a[download]', { timeout: 20000 })
+await p.waitForTimeout(2500)
+const rows = await p.locator('a[download]').count()
+const stat = await p.locator('span[data-v]').first().innerText()
+const sizes = await p.locator('li p:nth-child(2)').allInnerTexts()
+console.log('download links:', rows, 'total saved:', stat.trim())
+console.log('sizes:', sizes.join(' | '))
+const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }), p.locator('a[download]').first().click()])
+console.log('download:', dl.suggestedFilename())
+console.log('errors:', errors)
+await ctx.close(); await b.close()

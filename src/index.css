@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Space Grotesk", ui-sans-serif, sans-serif;
+}
+
+:root {
+  --canvas: #eff1f4;
+  --surface: #ffffff;
+  --ink: #0c0f14;
+  --muted: #5c6474;
+  --line: #dfe3ea;
+  --brand: #3b2bff;
+  --brand-soft: #e7e4ff;
+  --ok: #0f9d6e;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --canvas: #0b0e13;
+  --surface: #141922;
+  --ink: #f3f5f9;
+  --muted: #98a1b3;
+  --line: #232b38;
+  --brand: #8f82ff;
+  --brand-soft: #1d1b3d;
+  --ok: #34d399;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+.display {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+[dir="rtl"] .display {
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.pill {
+  border-radius: 999px;
+}
+
+.tap {
+  transition: transform 0.14s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.tap:hover {
+  transform: translateY(-1px);
+}
+
+.tap:active {
+  transform: translateY(0) scale(0.985);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+input[type="range"] {
+  accent-color: var(--brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tap:hover {
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
